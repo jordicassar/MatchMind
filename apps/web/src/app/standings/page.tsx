@@ -48,7 +48,8 @@ export default function StandingsPage() {
                 key={row.team.id}
                 className={cn(
                   "border-b border-border/50 transition-colors hover:bg-accent/30 last:border-0",
-                  i < 4 && "border-l-2 border-l-primary"
+                  i < 4 && "border-l-2 border-l-primary",
+                  i >= 17 && "border-l-2 border-l-chart-2"
                 )}
               >
                 <td className="py-3 pl-4 pr-2 text-center text-muted-foreground">{i + 1}</td>
@@ -73,6 +74,19 @@ export default function StandingsPage() {
           </tbody>
         </table>
       </div>
+
+      {rows.length > 0 && (
+        <div className="mt-4 flex flex-col gap-1 text-xs text-muted-foreground">
+          <p className="flex items-center gap-2">
+            <span className="h-3 w-0.5 bg-primary" />
+            Champions League places: the top four clubs qualify at the end of the season.
+          </p>
+          <p className="flex items-center gap-2">
+            <span className="h-3 w-0.5 bg-chart-2" />
+            Relegation zone: the bottom three clubs at the end of the season drop to the second division.
+          </p>
+        </div>
+      )}
 
       {loading ? (
         <p className="mt-8 text-center text-sm text-muted-foreground">Loading</p>
