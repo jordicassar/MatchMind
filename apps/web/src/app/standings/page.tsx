@@ -77,11 +77,11 @@ export default function StandingsPage() {
 
       {rows.length > 0 && (
         <div className="mt-4 flex flex-col gap-1 text-xs text-muted-foreground">
-          <p className="flex items-center gap-2">
+          <p className="flex items-center gap-2 text-white">
             <span className="h-3 w-0.5 bg-primary" />
             Champions League places: the top four clubs qualify at the end of the season.
           </p>
-          <p className="flex items-center gap-2">
+          <p className="flex items-center gap-2 text-white">
             <span className="h-3 w-0.5 bg-chart-2" />
             Relegation zone: the bottom three clubs at the end of the season drop to the second division.
           </p>
