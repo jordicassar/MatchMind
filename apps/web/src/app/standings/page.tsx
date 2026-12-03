@@ -47,7 +47,7 @@ export default function StandingsPage() {
               <tr
                 key={row.team.id}
                 className={cn(
-                  "border-b border-border/50 transition-colors hover:bg-accent/30 last:border-0",
+                  "border-b border-border/50 transition-colors hover:bg-accent/30 last:border-b-0",
                   i < 4 && "border-l-2 border-l-primary",
                   i >= 17 && "border-l-2 border-l-chart-2"
                 )}
