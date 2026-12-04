@@ -1,6 +1,6 @@
 version: 2
 updates:
-  # npm packages — the root lockfile covers the apps/web workspace
+  # npm packages: the root lockfile covers the apps/web workspace
   - package-ecosystem: "npm"
     directory: "/"
     schedule:

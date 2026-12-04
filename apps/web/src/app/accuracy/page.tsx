@@ -85,7 +85,7 @@ export default function Accuracy() {
                             icon={CheckCircle2}
                             label="Correct Predictions"
                             value={accuracy.correctPredictions}
-                            description="Predicted the right outcome — home win, draw or away win"
+                            description="Predicted the right outcome: home win, draw or away win"
                             iconClass="text-chart-1"
                         />
                         <StatCard
@@ -100,7 +100,7 @@ export default function Accuracy() {
                             icon={Crosshair}
                             label="Exact Scores"
                             value={`${Math.round(accuracy.exactScoreAccuracy)}%`}
-                            description={`Exact scoreline right in ${accuracy.exactScores} of ${accuracy.totalPredictions} matches — a much stricter test`}
+                            description={`Exact scoreline right in ${accuracy.exactScores} of ${accuracy.totalPredictions} matches, a much stricter test`}
                             iconClass="text-chart-3"
                         />
                     </div>
