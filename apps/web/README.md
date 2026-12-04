@@ -1,4 +1,4 @@
-# MatchMind — Web
+# MatchMind Web
 
 Next.js frontend for MatchMind, an AI-powered football match prediction app.
 
@@ -6,9 +6,9 @@ Next.js frontend for MatchMind, an AI-powered football match prediction app.
 
 | Route | Description |
 |---|---|
-| `/` | Home — browse teams and upcoming matches, request AI predictions per match |
-| `/teams/[id]` | Team detail — crest, stats (wins/losses/draws/goals), and match history |
-| `/accuracy` | Prediction accuracy dashboard — total vs correct predictions |
+| `/` | Home: browse teams and upcoming matches, request AI predictions per match |
+| `/teams/[id]` | Team detail: crest, stats (wins/losses/draws/goals), and match history |
+| `/accuracy` | Prediction accuracy dashboard: total vs correct predictions |
 
 ## Getting Started
 

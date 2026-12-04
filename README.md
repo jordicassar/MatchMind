@@ -25,13 +25,13 @@ La Liga match prediction app. Predicts scorelines with a tuned, leak-free statis
 
 ## Features
 
-- **Match predictions** — scoreline predictions for every current-season fixture from a tuned, leak-free statistical model (attack/defense, home advantage, team strength)
-- **Prediction accuracy tracker** — scores this season's predictions against real results as matches are played, alongside the 2024/25 leak-free backtest (46.8%, beating the ~45% naive baseline)
-- **League standings** — the live La Liga table for the current season, computed from match results
-- **Team profiles** — stadium info, manager, upcoming fixtures, match history, and squad by position
-- **Match detail** — score, plus a prediction breakdown showing expected goals (attack vs defense), home advantage, and team strength (points per game)
-- **Head-to-head history** — past meetings between any two teams with results
-- **Match filtering** — filter by team or status (upcoming / played)
+- **Match predictions**: scoreline predictions for every current-season fixture from a tuned, leak-free statistical model (attack/defense, home advantage, team strength)
+- **Prediction accuracy tracker**: scores this season's predictions against real results as matches are played, alongside the 2024/25 leak-free backtest (46.8%, beating the ~45% naive baseline)
+- **League standings**: the live La Liga table for the current season, computed from match results
+- **Team profiles**: stadium info, manager, upcoming fixtures, match history, and squad by position
+- **Match detail**: score, plus a prediction breakdown showing expected goals (attack vs defense), home advantage, and team strength (points per game)
+- **Head-to-head history**: past meetings between any two teams with results
+- **Match filtering**: filter by team or status (upcoming / played)
 
 ---
 
@@ -39,15 +39,15 @@ La Liga match prediction app. Predicts scorelines with a tuned, leak-free statis
 
 Each fixture's scoreline is predicted from three signals, all computed **leak-free** (only matches played *before* the fixture):
 
-- **Attack vs defense** — expected goals for each side blend its attacking form (weighted toward recent games) with the opponent's defensive record.
-- **Home advantage** — a fixed nudge to the home side.
-- **Team strength** — the gap in points-per-game pulls the score toward the stronger team, so a strong away side can override home advantage.
+- **Attack vs defense**: expected goals for each side blend its attacking form (weighted toward recent games) with the opponent's defensive record.
+- **Home advantage**: a fixed nudge to the home side.
+- **Team strength**: the gap in points-per-game pulls the score toward the stronger team, so a strong away side can override home advantage.
 
-Predictions draw on every earlier match in the database, so current-season predictions also learn from 2024/25 — useful early in a season, and for promoted clubs with little recent history.
+Predictions draw on every earlier match in the database, so current-season predictions also learn from 2024/25, which helps early in a season and for promoted clubs with little recent history.
 
 ### How it was tuned
 
-The model was built iteratively and measured against a **leak-free backtest** — each parameter was swept over a range and scored by outcome accuracy across the 380 matches of the 2024/25 season (`/api/predictions/tune`, `tune-v2`, `tune-v3`). An early version looked like it scored 51%, but that was inflated by **data leakage** — each match's own result was leaking into its prediction inputs. Fixing the leak revealed the honest baseline and the real gains:
+The model was built iteratively and measured against a **leak-free backtest**: each parameter was swept over a range and scored by outcome accuracy across the 380 matches of the 2024/25 season (`/api/predictions/tune`, `tune-v2`, `tune-v3`). An early version looked like it scored 51%, but that was inflated by **data leakage**: each match's own result was leaking into its prediction inputs. Fixing the leak revealed the honest baseline and the real gains:
 
 | Stage | Honest accuracy |
 |---|:-:|
@@ -55,7 +55,7 @@ The model was built iteratively and measured against a **leak-free backtest** �
 | + attack/defense + home advantage | 43.9% |
 | + team strength (points per game) | **46.8%** |
 
-For reference, a naive "always predict the home team" baseline scores ~45% in La Liga — so the tuned model beats it.
+For reference, a naive "always predict the home team" baseline scores ~45% in La Liga, so the tuned model beats it.
 
 The tuning routes re-run the full backtest on every request, so like the sync routes they require the `CRON_SECRET`:
 
@@ -106,13 +106,13 @@ Then, in another terminal, seed the data. The sync routes require the `CRON_SECR
 set -a && source apps/web/.env.local && set +a
 curl -X POST -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/sync           # 2024/25 teams + results (API-Sports)
 curl -X POST -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/sync/fixtures  # current-season fixtures + results (football-data)
-curl -X POST -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/sync/players   # squads (rate-limited — re-run to finish)
-curl -X POST -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/sync/teams     # venue + manager (rate-limited — re-run to finish)
+curl -X POST -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/sync/players   # squads (rate-limited, re-run to finish)
+curl -X POST -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/sync/teams     # venue + manager (rate-limited, re-run to finish)
 ```
 
 The `live_season_data` migration links the current season's clubs to football-data, so run the migrations before `/api/sync/fixtures`. In production it runs nightly via Vercel Cron; locally, re-run it to pick up new results and rescheduled matches. The team and squad syncs refresh every current-season club and take a few minutes because of API-Sports' rate limit, so run them locally (pointing `DATABASE_URL` at production when refreshing the live site) rather than through Vercel.
 
-Predictions and accuracy are computed on the fly from match history on each request — there's no prediction-generation step to run.
+Predictions and accuracy are computed on the fly from match history on each request, so there's no prediction-generation step to run.
 
 ---
 
@@ -120,12 +120,12 @@ Predictions and accuracy are computed on the fly from match history on each requ
 
 Every push to `main` and every pull request runs the [CI workflow](.github/workflows/ci.yml) on GitHub Actions:
 
-1. **Install** — `npm ci` on Node.js 24, read from `engines` in `package.json` (npm cache enabled)
-2. **Lint** — ESLint across `apps/web`
-3. **Test** — Vitest suite
-4. **Build** — production `next build`
+1. **Install**: `npm ci` on Node.js 24, read from `engines` in `package.json` (npm cache enabled)
+2. **Lint**: ESLint across `apps/web`
+3. **Test**: Vitest suite
+4. **Build**: production `next build`
 
-CI never touches a real database — a dummy `DATABASE_URL` is set so `prisma generate` and `next build` can run.
+CI never touches a real database: a dummy `DATABASE_URL` is set so `prisma generate` and `next build` can run.
 
 Deployment is handled by Vercel: pull requests get preview deployments, and merges to `main` deploy to the [live demo](https://matchmind-chi.vercel.app).
 
