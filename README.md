@@ -4,7 +4,7 @@
 
 La Liga match prediction app. Predicts scorelines with a tuned, leak-free statistical model (attack/defense, home advantage, team strength) and tracks how accurate those predictions actually are.
 
-**Live demo:** [matchmind-chi.vercel.app](https://matchmind-chi.vercel.app)
+**Live demo:** [ligalens.vercel.app](https://ligalens.vercel.app/)
 
 > **Data:** the current La Liga season, synced from football-data.org, plus the full 2024/25 season kept as model history and backtest. See [Data Sources](#data-sources).
 
