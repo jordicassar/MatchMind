@@ -1,6 +1,6 @@
-# MatchMind Web
+# LigaLens Web
 
-Next.js frontend for MatchMind, an AI-powered football match prediction app.
+Next.js frontend for LigaLens, an AI-powered football match prediction app.
 
 ## Pages
 

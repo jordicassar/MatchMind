@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "MatchMind",
+  title: "LigaLens",
   description: "Football match predictions and team statistics",
 };
 

@@ -67,7 +67,7 @@ curl -H "Authorization: Bearer $CRON_SECRET" http://localhost:3000/api/predictio
 
 ## Data Sources
 
-MatchMind combines two free football APIs, because neither free tier covers everything on its own:
+LigaLens combines two free football APIs, because neither free tier covers everything on its own:
 
 | Data | Source | Why |
 |---|---|---|
