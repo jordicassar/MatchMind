@@ -1,4 +1,9 @@
-# LigaLens
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/ligalens-logo-dark.svg">
+    <img src="assets/ligalens-logo.svg" alt="LigaLens" width="377">
+  </picture>
+</h1>
 
 [![CI](https://github.com/jordicassar/MatchMind/actions/workflows/ci.yml/badge.svg)](https://github.com/jordicassar/MatchMind/actions/workflows/ci.yml)
 
