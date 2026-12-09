@@ -87,7 +87,7 @@ function HomeContent() {
             Data-Driven<br />
             <span className="text-primary">Match Predictions</span>
           </h1>
-          <p className="mb-10 max-w-md text-sm text-white">
+          <p className="mb-10 max-w-md text-sm text-muted-foreground">
             Leak-free statistical predictions for every {seasonLabel(CURRENT_SEASON)} LaLiga match, scored against the real results.
           </p>
           <div className="flex items-center gap-8">
