@@ -1,4 +1,4 @@
-# MatchMind
+# LigaLens
 
 [![CI](https://github.com/jordicassar/MatchMind/actions/workflows/ci.yml/badge.svg)](https://github.com/jordicassar/MatchMind/actions/workflows/ci.yml)
 
